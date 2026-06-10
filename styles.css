@@ -1,0 +1,274 @@
+/* Lapse — Legal Pages */
+
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --text: #1d1d1f;
+  --text-muted: #6e6e73;
+  --link: #0066cc;
+  --link-hover: #004499;
+  --border: #e5e5ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header & navigation */
+
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: var(--link);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Language visibility
+   English is the default (also the no-JS fallback); language.js adds
+   .lang-pt or .lang-en to <html> before the page renders. */
+
+[data-lang-content="pt"] {
+  display: none;
+}
+
+html.lang-pt [data-lang-content="pt"] {
+  display: revert;
+}
+
+html.lang-pt [data-lang-content="en"] {
+  display: none;
+}
+
+/* Language switcher */
+
+.language-switcher {
+  display: flex;
+  gap: 8px;
+}
+
+.language-switcher button {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.language-switcher button:hover,
+.language-switcher button:focus-visible {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.language-switcher button.active {
+  border-color: var(--link);
+  background: #eaf2fd;
+  color: var(--link-hover);
+  font-weight: 600;
+}
+
+/* Main content */
+
+main {
+  padding: 48px 0 64px;
+}
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+h2 {
+  font-size: 1.35rem;
+  line-height: 1.3;
+  margin: 40px 0 12px;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+ul {
+  margin: 0 0 16px;
+  padding-left: 24px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover,
+a:focus {
+  color: var(--link-hover);
+}
+
+.meta {
+  color: var(--text-muted);
+  margin-bottom: 32px;
+}
+
+.meta p {
+  margin: 0 0 4px;
+}
+
+/* Home page */
+
+.hero {
+  text-align: center;
+  padding: 32px 0 16px;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.hero p {
+  color: var(--text-muted);
+  max-width: 640px;
+  margin: 0 auto 32px;
+}
+
+.link-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.link-card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 32px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--link);
+  text-decoration: none;
+  transition: border-color 0.15s ease;
+}
+
+.link-card:hover,
+.link-card:focus {
+  border-color: var(--link);
+  color: var(--link-hover);
+}
+
+/* Footer */
+
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+footer p {
+  margin: 0 0 4px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  main {
+    padding: 32px 0 48px;
+  }
+
+  .link-cards {
+    flex-direction: column;
+  }
+
+  .link-card {
+    text-align: center;
+  }
+
+  .header-inner {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .language-switcher {
+    width: 100%;
+    justify-content: center;
+  }
+}
